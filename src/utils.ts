@@ -1,4 +1,4 @@
-import { address, Network, payments, Psbt, Transaction } from "luckycoinjs-lib";
+import { address, Network, payments, Psbt, Transaction } from "bbqcoinjs-lib";
 import BN from "bn.js";
 import { AddressType, UnspentOutputBase } from "./OrdTransaction.js";
 import { AddInputProps } from "./types.js";

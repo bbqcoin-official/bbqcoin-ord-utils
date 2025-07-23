@@ -1,7 +1,7 @@
 import { UTXO_DUST } from "./OrdUnspendOutput.js";
-import { payments, networks, Psbt } from "luckycoinjs-lib";
-import type { Network } from "luckycoinjs-lib";
-import type { CreateSendLky } from "./types.js";
+import { payments, networks, Psbt } from "bbqcoinjs-lib";
+import type { Network } from "bbqcoinjs-lib";
+import type { CreateSendBbq } from "./types.js";
 
 interface TxInput {
   data: {
@@ -74,10 +74,10 @@ export class OrdTransaction {
   private inputs: TxInput[] = [];
   public outputs: TxOutput[] = [];
   private changeOutputIndex = -1;
-  private signTransaction: CreateSendLky["signTransaction"];
-  private calculateFee?: CreateSendLky["calculateFee"];
+  private signTransaction: CreateSendBbq["signTransaction"];
+  private calculateFee?: CreateSendBbq["calculateFee"];
   public changedAddress: string;
-  private network: Network = networks.luckycoin;
+  private network: Network = networks.bbqcoin;
   private feeRate: number;
   private pubkey: string;
   private enableRBF = true;
@@ -88,7 +88,7 @@ export class OrdTransaction {
     calculateFee,
     feeRate,
   }: Pick<
-    CreateSendLky,
+    CreateSendBbq,
     "signTransaction" | "network" | "pubkey" | "feeRate" | "calculateFee"
   >) {
     this.signTransaction = signTransaction;

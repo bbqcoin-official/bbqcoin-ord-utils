@@ -1,5 +1,5 @@
-import { Psbt } from "luckycoinjs-lib";
-import type { CreateSendLky } from "./types.js";
+import { Psbt } from "bbqcoinjs-lib";
+import type { CreateSendBbq } from "./types.js";
 interface TxInput {
     data: {
         hash: string;
@@ -35,7 +35,7 @@ export declare enum AddressType {
     M44_P2WPKH = 4,
     M44_P2TR = 5
 }
-export declare const toXOnly: (pubKey: Buffer) => Buffer;
+export declare const toXOnly: (pubKey: Buffer) => Buffer<ArrayBuffer>;
 export declare function utxoToInput(utxo: UnspentOutput, publicKey: Buffer): TxInput;
 export declare class OrdTransaction {
     private inputs;
@@ -48,7 +48,7 @@ export declare class OrdTransaction {
     private feeRate;
     private pubkey;
     private enableRBF;
-    constructor({ network, pubkey, signTransaction, calculateFee, feeRate, }: Pick<CreateSendLky, "signTransaction" | "network" | "pubkey" | "feeRate" | "calculateFee">);
+    constructor({ network, pubkey, signTransaction, calculateFee, feeRate, }: Pick<CreateSendBbq, "signTransaction" | "network" | "pubkey" | "feeRate" | "calculateFee">);
     setEnableRBF(enable: boolean): void;
     setChangeAddress(address: string): void;
     addInput(utxo: UnspentOutput): void;
